@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Security Scan Report</title>
+<style>body{font:15px Arial,sans-serif;max-width:1100px;margin:35px auto;padding:0 18px;color:#182230}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #d9dee7;padding:10px;text-align:left;vertical-align:top}
+th{background:#f2f5f9}.pass{color:#087443}.fail{color:#b42318}.error{color:#667085}.inconclusive{color:#9a6700}
+small{color:#667085}</style></head><body>
+<h1>Web Security Assessment Report</h1>
+<p><b>Scan ID:</b> {{ scan.scan_id }}<br><b>Final status:</b> {{ scan.status }}</p>
+<table><thead><tr><th>Check</th><th>Resource / Context</th><th>Status</th><th>Evidence</th><th>Explanation</th><th>Remediation</th></tr></thead>
+<tbody>{% for r in scan.results %}<tr>
+<td>{{ r.check_id }}<br>{{ r.title }}</td><td>{{ r.resource }}<br><small>{{ r.auth_context }}</small></td>
+<td class="{{ r.status }}">{{ r.status }}</td><td>{{ r.evidence }}</td><td>{{ r.explanation }}</td><td>{{ r.remediation }}</td>
+</tr>{% endfor %}</tbody></table>
+<p><small>Assessment is limited to the supplied synthetic local lab. A pass is limited to the evidence observed during this scan.</small></p>
+</body></html>
