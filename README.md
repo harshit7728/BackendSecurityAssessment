@@ -113,4 +113,4 @@ pytest -q
 - The scanner deliberately does not implement MFA or SSO, consistent with the brief.
 
 ## Confidentiality
-Use only the supplied local synthetic lab. Do not scan public targets, company systems or third-party websites. Keep this brief, lab, source and reports confidential. Do not publish this project publicly.
+Use only the supplied local synthetic lab. Do not scan public targets, company systems or third-party websites. Keep this brief, lab, source and reports confidential.
